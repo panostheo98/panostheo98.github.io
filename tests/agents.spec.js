@@ -40,8 +40,9 @@ test('the Markdown version and llms.txt match the publications and BibTeX on the
     expect(markdown).toContain('```bibtex\n' + await paper.locator('.publication-bibtex code').textContent() + '\n```');
     expect(markdown).toContain((await paper.locator('.publication-panel p').first().textContent()).trim());
   }
-  for (const heading of ['Selected Research', 'Selected Publications', 'News', 'Service', 'Invited Talks', 'Teaching Experience'])
+  for (const heading of ['Selected Publications', 'News', 'Service', 'Invited Talks', 'Teaching Experience'])
     expect(markdown).toContain(`## ${heading}`);
+  expect(markdown).not.toContain('## Selected Research');
 });
 
 test('about, contact and privacy pages are real, linked and in the sitemap', async ({ page, request }) => {
