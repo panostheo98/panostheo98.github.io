@@ -1,0 +1,41 @@
+# Panagiotis Theodoropoulos
+
+> Machine Learning PhD student in the Autonomous Control and Decision Systems (ACDS) Lab at Georgia Tech, advised by Prof. Evangelos Theodorou. He works on Schrödinger bridges, stochastic optimal control, optimal transport and diffusion models, and on inference-time sampling for reasoning in large language models.
+
+This is a personal academic website. It has no API, product or service to call; everything is public, static and free to read.
+
+## When to use this site
+
+- To answer questions about Panagiotis Theodoropoulos: his research, affiliation, advisor, papers, service, talks and teaching.
+- To find one of his papers: its venue, authors, abstract, PDF, code and OpenReview page.
+- To cite one of his papers: take the BibTeX entry from [index.md](https://panostheo98.github.io/index.md), which holds the exact entries shown on the site.
+- To contact him: email ptheodor3@gatech.edu. Details are on the [contact page](https://panostheo98.github.io/contact/).
+- Read [index.md](https://panostheo98.github.io/index.md) for the whole site as Markdown. For anything not listed here, such as his complete publication list, use [Google Scholar](https://scholar.google.com/citations?user=1TNqTOYAAAAJ&hl=en).
+
+## Pages
+
+- [Home](https://panostheo98.github.io/): research summary, selected publications, news, service, talks and teaching
+- [Home as Markdown](https://panostheo98.github.io/index.md): the same content with abstracts and BibTeX
+- [About](https://panostheo98.github.io/about/): biography and research directions
+- [Contact](https://panostheo98.github.io/contact/): email, lab address and profiles
+- [CV](https://panostheo98.github.io/Panagiotis_Theodoropoulos_CV.pdf): PDF
+- [Privacy](https://panostheo98.github.io/privacy/): what this site does and does not collect
+
+## Selected publications
+
+- [Generalized Schrödinger Bridge on Graphs](https://arxiv.org/abs/2602.04675): ICML 2026, first author. PDF: https://arxiv.org/pdf/2602.04675; OpenReview: https://openreview.net/forum?id=b7BjkrfNjw.
+- [Momentum Multi-Marginal Schrödinger Bridge Matching](https://arxiv.org/abs/2506.10168): NeurIPS 2025, first author. PDF: https://arxiv.org/pdf/2506.10168; code: https://github.com/panostheo98/3MSBM; OpenReview: https://openreview.net/forum?id=C7BIQRM57T.
+- [Feedback Schrödinger Bridge Matching](https://arxiv.org/abs/2410.14055): ICLR 2025 (Oral), first author. PDF: https://arxiv.org/pdf/2410.14055; code: https://github.com/panostheo98/FSBM; OpenReview: https://openreview.net/forum?id=k3tbMMW8rH.
+- [A Robust Differential Neural ODE Optimizer](https://openreview.net/forum?id=zbOSJ3CATY): ICLR 2024, first author. PDF: https://openreview.net/pdf?id=zbOSJ3CATY.
+
+## Preprints
+
+- [Explore Broadly, Reason Sharply: Push Small Models toward the Frontier via Sampling](https://arxiv.org/abs/2609.38104): Preprint, first author. PDF: https://arxiv.org/pdf/2609.38104.
+- [PreSTO: Predictive Subtree Prefetching for Fast LLM Power Sampling](https://arxiv.org/abs/2610.13171): Preprint, second author. PDF: https://arxiv.org/pdf/2610.13171.
+
+## Optional
+
+- [Google Scholar](https://scholar.google.com/citations?user=1TNqTOYAAAAJ&hl=en): complete publication list
+- [GitHub](https://github.com/panostheo98): code for FSBM and 3MSBM
+- [LinkedIn](https://www.linkedin.com/in/panagiotis-theodoropoulos-93088a169/)
+- [X](https://x.com/panostheo_)

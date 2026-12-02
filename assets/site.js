@@ -94,8 +94,53 @@
   window.addEventListener('scroll', () => {
     if (explanation.hidden) return;
     const trigger = oral.getBoundingClientRect();
-    if (trigger.bottom < header.offsetHeight || trigger.top > innerHeight) hideExplanation();
+    // Focusing the badge from the keyboard scrolls it into view; follow it rather than close.
+    if (oral.matches(':focus-visible')) positionExplanation();
+    else if (trigger.bottom < header.offsetHeight || trigger.top > innerHeight) hideExplanation();
     else positionExplanation();
   }, { passive: true });
   window.addEventListener('resize', hideExplanation);
+
+  // Abstract and BibTeX open below their paper, one at a time. Without JavaScript both stay
+  // visible and these buttons are hidden by CSS.
+  document.querySelectorAll('.publication-toggle').forEach(toggle => {
+    const panel = document.getElementById(toggle.getAttribute('aria-controls'));
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.closest('.publication').querySelectorAll('.publication-toggle').forEach(other => {
+        if (other === toggle) return;
+        other.setAttribute('aria-expanded', 'false');
+        document.getElementById(other.getAttribute('aria-controls')).classList.remove('is-open');
+      });
+      toggle.setAttribute('aria-expanded', String(open));
+      panel.classList.toggle('is-open', open);
+    });
+  });
+
+  const status = document.getElementById('copy-status');
+  document.querySelectorAll('.copy-button').forEach(button => {
+    const label = button.querySelector('.copy-label');
+    const source = document.getElementById(button.dataset.copy);
+    let resetTimer;
+    button.addEventListener('click', async () => {
+      const text = source.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        // Clipboard access can be refused; select the entry so it can be copied by hand.
+        getSelection().selectAllChildren(source);
+        label.textContent = 'Selected';
+        status.textContent = 'Copy was blocked. The BibTeX entry is selected.';
+        return;
+      }
+      clearTimeout(resetTimer);
+      button.classList.add('is-copied');
+      label.textContent = 'Copied';
+      status.textContent = 'BibTeX copied to the clipboard.';
+      resetTimer = setTimeout(() => {
+        button.classList.remove('is-copied');
+        label.textContent = 'Copy';
+      }, 1800);
+    });
+  });
 })();

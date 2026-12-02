@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#171717">
+  <meta name="theme-color" content="#100f0e">
 
   <title>Panagiotis Theodoropoulos — Machine Learning PhD at Georgia Tech</title>
   <meta name="description" content="Panagiotis Theodoropoulos is a Machine Learning PhD student in the ACDS Lab at Georgia Tech, working on stochastic optimal control, LLM alignment, Schrödinger bridges, and generative modeling.">
   <meta name="author" content="Panagiotis Theodoropoulos">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://panostheo98.github.io/">
+  <link rel="alternate" type="text/markdown" href="https://panostheo98.github.io/index.md" title="This page as Markdown">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://panostheo98.github.io/">
@@ -39,46 +40,70 @@
         "name": "Panagiotis Theodoropoulos — Machine Learning PhD at Georgia Tech",
         "description": "Panagiotis Theodoropoulos is a Machine Learning PhD student in the ACDS Lab at Georgia Tech, working on stochastic optimal control, LLM alignment, Schrödinger bridges, and generative modeling.",
         "inLanguage": "en",
-        "mainEntity": { "@id": "https://panostheo98.github.io/#person" },
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://panostheo98.github.io/#person",
+          "name": "Panagiotis Theodoropoulos",
+          "jobTitle": "PhD Student in Machine Learning",
+          "url": "https://panostheo98.github.io/",
+          "image": "https://panostheo98.github.io/IMG_6206.jpeg",
+          "email": "mailto:ptheodor3@gatech.edu",
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "Georgia Institute of Technology",
+            "url": "https://www.gatech.edu/",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "North Avenue NW",
+              "addressLocality": "Atlanta",
+              "addressRegion": "GA",
+              "postalCode": "30332",
+              "addressCountry": "US"
+            }
+          },
+          "memberOf": {
+            "@type": "Organization",
+            "name": "Autonomous Control and Decision Systems Laboratory",
+            "url": "https://sites.gatech.edu/acds/"
+          },
+          "knowsAbout": [
+            "Stochastic Optimal Control",
+            "LLM Alignment",
+            "Schrodinger Bridges",
+            "Generative Modeling",
+            "Optimal Transport"
+          ],
+          "sameAs": [
+            "https://scholar.google.com/citations?user=1TNqTOYAAAAJ&hl=en",
+            "https://github.com/panostheo98",
+            "https://www.linkedin.com/in/panagiotis-theodoropoulos-93088a169/",
+            "https://x.com/panostheo_"
+          ],
+          "subjectOf": {
+            "@id": "https://panostheo98.github.io/Panagiotis_Theodoropoulos_CV.pdf"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "Academic contact",
+            "email": "ptheodor3@gatech.edu",
+            "url": "https://panostheo98.github.io/contact/"
+          }
+        },
         "hasPart": [
-          { "@id": "https://arxiv.org/abs/2602.04675" },
-          { "@id": "https://arxiv.org/abs/2506.10168" },
-          { "@id": "https://arxiv.org/abs/2410.14055" },
-          { "@id": "https://openreview.net/forum?id=zbOSJ3CATY" }
-        ]
-      },
-      {
-        "@type": "Person",
-        "@id": "https://panostheo98.github.io/#person",
-        "name": "Panagiotis Theodoropoulos",
-        "jobTitle": "PhD Student in Machine Learning",
-        "url": "https://panostheo98.github.io/",
-        "image": "https://panostheo98.github.io/IMG_6206.jpeg",
-        "email": "mailto:ptheodor3@gatech.edu",
-        "affiliation": {
-          "@type": "CollegeOrUniversity",
-          "name": "Georgia Institute of Technology",
-          "url": "https://www.gatech.edu/"
-        },
-        "memberOf": {
-          "@type": "Organization",
-          "name": "Autonomous Control and Decision Systems Laboratory",
-          "url": "https://sites.gatech.edu/acds/"
-        },
-        "knowsAbout": [
-          "Stochastic Optimal Control",
-          "LLM Alignment",
-          "Schrodinger Bridges",
-          "Generative Modeling",
-          "Optimal Transport"
+          {
+            "@id": "https://arxiv.org/abs/2602.04675"
+          },
+          {
+            "@id": "https://arxiv.org/abs/2506.10168"
+          },
+          {
+            "@id": "https://arxiv.org/abs/2410.14055"
+          },
+          {
+            "@id": "https://openreview.net/forum?id=zbOSJ3CATY"
+          }
         ],
-        "sameAs": [
-          "https://scholar.google.com/citations?user=1TNqTOYAAAAJ&hl=en",
-          "https://www.linkedin.com/in/panagiotis-theodoropoulos-93088a169/",
-          "https://x.com/panostheo_"
-        ],
-        "mainEntityOfPage": { "@id": "https://panostheo98.github.io/#profile" },
-        "subjectOf": { "@id": "https://panostheo98.github.io/Panagiotis_Theodoropoulos_CV.pdf" }
+        "dateModified": "2026-12-02"
       },
       {
         "@type": "ScholarlyArticle",
@@ -86,12 +111,28 @@
         "url": "https://arxiv.org/abs/2602.04675",
         "headline": "Generalized Schrödinger Bridge on Graphs",
         "author": [
-          { "@id": "https://panostheo98.github.io/#person" },
-          { "@type": "Person", "name": "Juno Nam" },
-          { "@type": "Person", "name": "Evangelos A. Theodorou" },
-          { "@type": "Person", "name": "Jaemoo Choi" }
+          {
+            "@id": "https://panostheo98.github.io/#person"
+          },
+          {
+            "@type": "Person",
+            "name": "Juno Nam"
+          },
+          {
+            "@type": "Person",
+            "name": "Evangelos A. Theodorou"
+          },
+          {
+            "@type": "Person",
+            "name": "Jaemoo Choi"
+          }
         ],
-        "publication": { "@type": "PublicationEvent", "name": "ICML 2026" }
+        "publication": {
+          "@type": "PublicationEvent",
+          "name": "ICML 2026"
+        },
+        "abstract": "Transportation on graphs is a fundamental challenge across many domains, where decisions must respect topological and operational constraints. Despite the need for actionable policies, existing graph-transport methods lack this expressivity. They rely on restrictive assumptions, fail to generalize across sparse topologies, and scale poorly with graph size and time horizon. To address these issues, we introduce Generalized Schrödinger Bridge on Graphs (GSBoG), a novel scalable data-driven framework for learning executable controlled continuous-time Markov chain (CTMC) policies on arbitrary graphs under state cost augmented dynamics. Notably, GSBoG learns trajectory-level policies, avoiding dense global solvers and thereby enhancing scalability. This is achieved via a likelihood optimization approach, satisfying the endpoint marginals, while simultaneously optimizing intermediate behavior under state-dependent running costs. Extensive experimentation on challenging real-world graph topologies shows that GSBoG reliably learns accurate, topology-respecting policies while optimizing application-specific intermediate state costs, highlighting its broad applicability and paving new avenues for cost-aware dynamical transport on general graphs.",
+        "image": "https://panostheo98.github.io/assets/figures/gsbog.webp"
       },
       {
         "@type": "ScholarlyArticle",
@@ -99,12 +140,28 @@
         "url": "https://arxiv.org/abs/2506.10168",
         "headline": "Momentum Multi-Marginal Schrödinger Bridge Matching",
         "author": [
-          { "@id": "https://panostheo98.github.io/#person" },
-          { "@type": "Person", "name": "Augustinos D. Saravanos" },
-          { "@type": "Person", "name": "Evangelos A. Theodorou" },
-          { "@type": "Person", "name": "Guan-Horng Liu" }
+          {
+            "@id": "https://panostheo98.github.io/#person"
+          },
+          {
+            "@type": "Person",
+            "name": "Augustinos D. Saravanos"
+          },
+          {
+            "@type": "Person",
+            "name": "Evangelos A. Theodorou"
+          },
+          {
+            "@type": "Person",
+            "name": "Guan-Horng Liu"
+          }
         ],
-        "publication": { "@type": "PublicationEvent", "name": "NeurIPS 2025" }
+        "publication": {
+          "@type": "PublicationEvent",
+          "name": "NeurIPS 2025"
+        },
+        "abstract": "Understanding complex systems by inferring trajectories from sparse sample snapshots is a fundamental challenge in a wide range of domains, e.g., single-cell biology, meteorology, and economics. Despite advancements in Bridge and Flow matching frameworks, current methodologies rely on pairwise interpolation between adjacent snapshots. This hinders their ability to capture long-range temporal dependencies and potentially affects the coherence of the inferred trajectories. To address these issues, we introduce Momentum Multi-Marginal Schrödinger Bridge Matching (3MSBM), a novel matching framework that learns smooth measure-valued splines for stochastic systems that satisfy multiple positional constraints. This is achieved by lifting the dynamics to phase space and generalizing stochastic bridges to be conditioned on several points, forming a multi-marginal conditional stochastic optimal control problem. The underlying dynamics are then learned by minimizing a variational objective, having fixed the path induced by the multi-marginal conditional bridge. As a matching approach, 3MSBM learns transport maps that preserve intermediate marginals throughout training, significantly improving convergence and scalability. Extensive experimentation in a series of real-world applications validates the superior performance of 3MSBM compared to existing methods in capturing complex dynamics with temporal dependencies, opening new avenues for training matching frameworks in multi-marginal settings.",
+        "image": "https://panostheo98.github.io/assets/figures/3msbm.webp"
       },
       {
         "@type": "ScholarlyArticle",
@@ -112,13 +169,33 @@
         "url": "https://arxiv.org/abs/2410.14055",
         "headline": "Feedback Schrödinger Bridge Matching",
         "author": [
-          { "@id": "https://panostheo98.github.io/#person" },
-          { "@type": "Person", "name": "Nikolaos Komianos" },
-          { "@type": "Person", "name": "Vincent Pacelli" },
-          { "@type": "Person", "name": "Guan-Horng Liu" },
-          { "@type": "Person", "name": "Evangelos A. Theodorou" }
+          {
+            "@id": "https://panostheo98.github.io/#person"
+          },
+          {
+            "@type": "Person",
+            "name": "Nikolaos Komianos"
+          },
+          {
+            "@type": "Person",
+            "name": "Vincent Pacelli"
+          },
+          {
+            "@type": "Person",
+            "name": "Guan-Horng Liu"
+          },
+          {
+            "@type": "Person",
+            "name": "Evangelos A. Theodorou"
+          }
         ],
-        "publication": { "@type": "PublicationEvent", "name": "ICLR 2025", "description": "Oral" }
+        "publication": {
+          "@type": "PublicationEvent",
+          "name": "ICLR 2025",
+          "description": "Oral"
+        },
+        "abstract": "Recent advancements in diffusion bridges for distribution transport problems have heavily relied on matching frameworks, yet existing methods often face a trade-off between scalability and access to optimal pairings during training. Fully unsupervised methods make minimal assumptions but incur high computational costs, limiting their practicality. On the other hand, imposing full supervision of the matching process with optimal pairings improves scalability, however, it can be infeasible in many applications. To strike a balance between scalability and minimal supervision, we introduce Feedback Schrödinger Bridge Matching (FSBM), a novel semi-supervised matching framework that incorporates a small portion (less than 8% of the entire dataset) of pre-aligned pairs as state feedback to guide the transport map of non coupled samples, thereby significantly improving efficiency. This is achieved by formulating a static Entropic Optimal Transport (EOT) problem with an additional term capturing the semi-supervised guidance. The generalized EOT objective is then recast into a dynamic formulation to leverage the scalability of matching frameworks. Extensive experiments demonstrate that FSBM accelerates training and enhances generalization by leveraging coupled pairs guidance, opening new avenues for training matching frameworks with partially aligned datasets.",
+        "image": "https://panostheo98.github.io/assets/figures/fsbm.webp"
       },
       {
         "@type": "ScholarlyArticle",
@@ -126,13 +203,32 @@
         "url": "https://openreview.net/forum?id=zbOSJ3CATY",
         "headline": "A Robust Differential Neural ODE Optimizer",
         "author": [
-          { "@id": "https://panostheo98.github.io/#person" },
-          { "@type": "Person", "name": "Guan-Horng Liu" },
-          { "@type": "Person", "name": "Tianrong Chen" },
-          { "@type": "Person", "name": "Augustinos D. Saravanos" },
-          { "@type": "Person", "name": "Evangelos A. Theodorou" }
+          {
+            "@id": "https://panostheo98.github.io/#person"
+          },
+          {
+            "@type": "Person",
+            "name": "Guan-Horng Liu"
+          },
+          {
+            "@type": "Person",
+            "name": "Tianrong Chen"
+          },
+          {
+            "@type": "Person",
+            "name": "Augustinos D. Saravanos"
+          },
+          {
+            "@type": "Person",
+            "name": "Evangelos A. Theodorou"
+          }
         ],
-        "publication": { "@type": "PublicationEvent", "name": "ICLR 2024" }
+        "publication": {
+          "@type": "PublicationEvent",
+          "name": "ICLR 2024"
+        },
+        "abstract": "Neural networks and neural ODEs tend to be vulnerable to adversarial attacks, rendering robust optimizers critical to curb the success of such attacks. In this regard, the key insight of this work is to interpret Neural ODE optimization as a min-max optimal control problem. More particularly, we present Game Theoretic Second-Order Neural Optimizer (GTSONO), a robust game theoretic optimizer based on the principles of min-max Differential Dynamic Programming. The proposed method exhibits significant computational benefits due to efficient matrix decompositions and provides convergence guarantees to local saddle points. Empirically, the robustness of the proposed optimizer is demonstrated through greater robust accuracy compared to benchmark optimizers when trained on clean images. Additionally, its ability to provide a performance increase when adapted to an already existing adversarial defense technique is also illustrated. Finally, the superiority of the proposed update law over its gradient based counterpart highlights the potential benefits of incorporating robust optimal control paradigms into adversarial training methods.",
+        "image": "https://panostheo98.github.io/assets/figures/gtsono.webp"
       },
       {
         "@type": "DigitalDocument",
@@ -140,7 +236,9 @@
         "url": "https://panostheo98.github.io/Panagiotis_Theodoropoulos_CV.pdf",
         "name": "Panagiotis Theodoropoulos CV",
         "encodingFormat": "application/pdf",
-        "about": { "@id": "https://panostheo98.github.io/#person" }
+        "about": {
+          "@id": "https://panostheo98.github.io/#person"
+        }
       }
     ]
   }
@@ -149,6 +247,7 @@
   <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="assets/site.css">
   <script src="assets/site.js" defer></script>
 </head>
@@ -163,9 +262,9 @@
       <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
         <ul class="nav-list">
           <li><a class="is-active" aria-current="location" href="#about">About</a></li>
-          <li><a href="#research">Research</a></li>
           <li><a href="#publications">Publications</a></li>
           <li><a href="#news">News</a></li>
+          <li><a href="#research">Research</a></li>
         </ul>
       </nav>
     </div>
@@ -177,7 +276,7 @@
   const header = document.querySelector('.site-header');
   const toggle = document.querySelector('.menu-toggle');
   const navigation = document.querySelector('.primary-nav');
-  const mobile = window.matchMedia('(max-width: 77rem)');
+  const mobile = window.matchMedia('(max-width: 48rem)');
 
   function closeMenu(restoreFocus = false) {
     toggle.setAttribute('aria-expanded', 'false');
@@ -234,110 +333,208 @@
       <div class="container hero-grid">
         <div class="hero-heading">
           <h1 id="profile-title"><span>Panagiotis</span> <span>Theodoropoulos</span></h1>
-          <p class="hero-meta">PhD Student in Machine Learning · Georgia Tech · ACDS Lab</p>
+          <p class="hero-meta">PhD Student in Machine Learning · Georgia&nbsp;Tech · ACDS&nbsp;Lab</p>
         </div>
+
         <div class="hero-media">
           <div class="profile-frame">
             <picture>
-              <source type="image/webp" srcset="assets/portrait-900.webp 900w, assets/portrait-1600.webp 1600w" sizes="(max-width: 43rem) 470px, (max-width: 64rem) 550px, 650px">
+              <source type="image/webp" srcset="assets/portrait-900.webp 900w, assets/portrait-1600.webp 1600w" sizes="(max-width: 48rem) 11rem, 30rem">
               <img class="profile-picture" src="IMG_6206.jpeg" alt="Portrait of Panagiotis Theodoropoulos" width="3024" height="4032" loading="eager" fetchpriority="high" decoding="async">
             </picture>
           </div>
-          <nav class="hero-social" aria-label="Profile links">
-            <a href="https://scholar.google.com/citations?user=1TNqTOYAAAAJ&amp;hl=en" target="_blank" rel="me noopener noreferrer" aria-label="Google Scholar" title="Google Scholar"><span>Google Scholar</span></a>
-            <a href="https://www.linkedin.com/in/panagiotis-theodoropoulos-93088a169/" target="_blank" rel="me noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><span>LinkedIn</span></a>
-            <a href="https://x.com/panostheo_" target="_blank" rel="me noopener noreferrer" aria-label="X" title="X"><span>X</span></a>
-            <a href="mailto:ptheodor3@gatech.edu" aria-label="Email Panagiotis Theodoropoulos" title="Email"><span>Email</span></a>
-          </nav>
-          <div class="hero-cv">
-            <a class="button" href="Panagiotis_Theodoropoulos_CV.pdf" target="_blank" rel="noopener">View my CV</a>
+        </div>
+
+        <div class="hero-body">
+          <div class="biography">
+            <p class="lead">
+              I am a Machine Learning PhD student in the
+              <a href="https://sites.gatech.edu/acds/" target="_blank" rel="noopener noreferrer">Autonomous Control and Decision Systems (ACDS) Lab</a>
+              at Georgia Tech, advised by
+              <a href="https://ae.gatech.edu/directory/person/evangelos-theodorou" target="_blank" rel="noopener noreferrer">Prof. Evangelos Theodorou</a>.
+            </p>
+            <p class="research-statement">
+              I focus on incorporating optimality and domain-specific structures into diffusion models, aiming to deepen theoretical insights and create scalable algorithms. My research lies at the intersection of dynamic optimal transport and stochastic optimal control, contributing mainly in the field of Schrödinger Bridge for applications in generative modeling, unpaired image translation, crowd navigation, and opinion depolarization.
+            </p>
+            <p class="hero-support">
+              In summer 2026, I was a Machine Learning Research Associate at Morgan Stanley ML Research in New York, mentored by
+              <a href="https://scholar.google.com/citations?user=IYiyxssAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Wei Deng</a>.
+            </p>
+          </div>
+          <div class="hero-links">
+            <div class="hero-actions">
+              <span class="hero-cv"><a class="button button-primary" href="Panagiotis_Theodoropoulos_CV.pdf" target="_blank" rel="noopener">View my CV</a></span>
+              <a class="button" href="mailto:ptheodor3@gatech.edu" aria-label="Email Panagiotis Theodoropoulos" title="Email"><span>Email</span></a>
+            </div>
+            <nav class="hero-social" aria-label="Profile links">
+              <a class="icon-link" href="https://scholar.google.com/citations?user=1TNqTOYAAAAJ&amp;hl=en" target="_blank" rel="me noopener noreferrer" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a>
+              <a class="icon-link" href="https://github.com/panostheo98" target="_blank" rel="me noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+              <a class="icon-link" href="https://www.linkedin.com/in/panagiotis-theodoropoulos-93088a169/" target="_blank" rel="me noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+              <a class="icon-link" href="https://x.com/panostheo_" target="_blank" rel="me noopener noreferrer" aria-label="X" title="X"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+            </nav>
           </div>
         </div>
 
-        <div class="biography">
-          <p class="lead">
-            I am a Machine Learning PhD student in the
-            <a href="https://sites.gatech.edu/acds/" target="_blank" rel="noopener noreferrer">Autonomous Control and Decision Systems (ACDS) Lab</a>
-            at Georgia Tech, advised by
-            <a href="https://ae.gatech.edu/directory/person/evangelos-theodorou" target="_blank" rel="noopener noreferrer">Prof. Evangelos Theodorou</a>.
-          </p>
-
-          <p class="hero-support">
-            I focus on incorporating optimality and domain-specific structures into diffusion models, aiming to deepen theoretical insights and create scalable algorithms. My research lies at the intersection of dynamic optimal transport and stochastic optimal control, contributing mainly in the field of Schrödinger Bridge for applications in generative modeling, unpaired image translation, crowd navigation, and opinion depolarization.
-          </p>
-
-          <p class="hero-support">
-            In summer 2026, I was a Machine Learning Research Associate at Morgan Stanley ML Research in New York, mentored by
-            <a href="https://scholar.google.com/citations?user=IYiyxssAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Wei Deng</a>.
-          </p>
-
+        <div class="focus-block">
+          <p class="focus-label">Current focus</p>
+          <ul role="list" class="focus-list" aria-label="Current research focus">
+            <li>Stochastic optimal control</li>
+            <li>LLM alignment</li>
+            <li>Schrödinger bridges</li>
+            <li>Generative modeling</li>
+            <li>Optimal transport</li>
+            <li>Nonlinear diffusion models</li>
+          </ul>
         </div>
-          <div class="focus-block">
-            <p class="focus-label">Current focus</p>
-            <ul role="list" class="focus-list" aria-label="Current research focus">
-              <li>Stochastic optimal control</li>
-              <li>LLM alignment</li>
-              <li>Schrödinger bridges</li>
-              <li>Generative modeling</li>
-              <li>Optimal transport</li>
-              <li>Nonlinear diffusion models</li>
-            </ul>
-          </div>
-      </div>
-    </section>
-
-    <section id="research" class="section research-section" aria-labelledby="research-title">
-      <div class="container research-grid">
-        <div class="section-header">
-          <h2 id="research-title" class="section-title">Selected Research</h2>
-        </div>
-
-        <p class="research-copy">
-          My research spans four main areas that contribute to a principled understanding of deep learning systems and their optimization dynamics. You can find a list of my papers in the <a href="#publications">Selected Publications</a> section. Here are some of my main research directions:
-        </p>
-
-        <ul role="list" class="research-list">
-          <li><h3><a href="https://openreview.net/forum?id=zbOSJ3CATY" target="_blank" rel="noopener noreferrer">Game-Theoretical Robust Optimization for Deep Learning</a></h3></li>
-          <li><h3><a href="https://arxiv.org/abs/2410.14055" target="_blank" rel="noopener noreferrer">Diffusion Models for Generative Modeling</a></h3></li>
-          <li><h3><a href="https://arxiv.org/abs/2506.10168" target="_blank" rel="noopener noreferrer">Multi-Marginal Diffusion Models for Time-Series Imputation and Biological Sequencing</a></h3></li>
-          <li><h3><a href="https://arxiv.org/abs/2602.04675" target="_blank" rel="noopener noreferrer">Stochastic Optimal Control on General Graph Topologies</a></h3></li>
-        </ul>
       </div>
     </section>
 
     <section id="publications" class="section publications-section" aria-labelledby="publications-title">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header section-header-split">
           <h2 id="publications-title" class="section-title">Selected Publications</h2>
           <p class="section-intro">See my <a href="https://scholar.google.com/citations?user=1TNqTOYAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a> profile for the complete list.</p>
         </div>
 
         <div class="publications">
-          <article class="publication">
+          <article class="publication" id="paper-gsbog" aria-labelledby="paper-gsbog-title">
             <p class="publication-venue">ICML 2026</p>
-            <h3><a href="https://arxiv.org/abs/2602.04675" target="_blank" rel="noopener noreferrer">Generalized Schrödinger Bridge on Graphs</a></h3>
-            <p><strong>Panagiotis Theodoropoulos</strong>, Juno Nam, Evangelos A. Theodorou, and Jaemoo Choi.</p>
+            <div class="publication-body">
+              <h3 id="paper-gsbog-title"><a href="https://arxiv.org/abs/2602.04675" target="_blank" rel="noopener noreferrer">Generalized Schrödinger Bridge on Graphs</a></h3>
+              <p class="publication-authors"><strong>Panagiotis Theodoropoulos</strong>, Juno Nam, Evangelos A. Theodorou, and Jaemoo Choi.</p>
+              <div class="publication-actions">
+                <button class="action publication-toggle" type="button" aria-expanded="false" aria-controls="paper-gsbog-abstract"><svg class="action-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h6"/></svg><span>Abstract</span><span class="sr-only"> of Generalized Schrödinger Bridge on Graphs</span></button>
+                <a class="action" href="https://arxiv.org/pdf/2602.04675" target="_blank" rel="noopener noreferrer"><svg class="action-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M9 2H4.5A1.5 1.5 0 0 0 3 3.5v9A1.5 1.5 0 0 0 4.5 14h7a1.5 1.5 0 0 0 1.5-1.5V6L9 2Z"/><path d="M9 2v4h4"/></svg><span>PDF</span><span class="sr-only"> for Generalized Schrödinger Bridge on Graphs</span></a>
+                <a class="action" href="https://openreview.net/forum?id=b7BjkrfNjw" target="_blank" rel="noopener noreferrer"><svg class="action-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg><span>OpenReview</span><span class="sr-only"> for Generalized Schrödinger Bridge on Graphs</span></a>
+                <button class="action publication-toggle" type="button" aria-expanded="false" aria-controls="paper-gsbog-bibtex"><svg class="action-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 2.5c-1.5 0-2 .7-2 2v1.6c0 .9-.5 1.4-1.5 1.9 1 .5 1.5 1 1.5 1.9v1.6c0 1.3.5 2 2 2M10 2.5c1.5 0 2 .7 2 2v1.6c0 .9.5 1.4 1.5 1.9-1 .5-1.5 1-1.5 1.9v1.6c0 1.3-.5 2-2 2"/></svg><span>BibTeX</span><span class="sr-only"> for Generalized Schrödinger Bridge on Graphs</span></button>
+              </div>
+              <div class="publication-panel" id="paper-gsbog-abstract" role="region" aria-label="Abstract of Generalized Schrödinger Bridge on Graphs">
+                <h4 class="panel-title">Abstract</h4>
+                <p>Transportation on graphs is a fundamental challenge across many domains, where decisions must respect topological and operational constraints. Despite the need for actionable policies, existing graph-transport methods lack this expressivity. They rely on restrictive assumptions, fail to generalize across sparse topologies, and scale poorly with graph size and time horizon. To address these issues, we introduce Generalized Schrödinger Bridge on Graphs (GSBoG), a novel scalable data-driven framework for learning executable controlled continuous-time Markov chain (CTMC) policies on arbitrary graphs under state cost augmented dynamics. Notably, GSBoG learns trajectory-level policies, avoiding dense global solvers and thereby enhancing scalability. This is achieved via a likelihood optimization approach, satisfying the endpoint marginals, while simultaneously optimizing intermediate behavior under state-dependent running costs. Extensive experimentation on challenging real-world graph topologies shows that GSBoG reliably learns accurate, topology-respecting policies while optimizing application-specific intermediate state costs, highlighting its broad applicability and paving new avenues for cost-aware dynamical transport on general graphs.</p>
+              </div>
+              <div class="publication-panel publication-bibtex" id="paper-gsbog-bibtex" role="region" aria-label="BibTeX for Generalized Schrödinger Bridge on Graphs">
+                <div class="panel-head">
+                  <h4 class="panel-title">BibTeX</h4>
+                  <button class="copy-button" type="button" data-copy="paper-gsbog-bibtex-code"><span class="copy-icons" aria-hidden="true"><svg class="copy-icon" viewBox="0 0 16 16" width="16" height="16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><svg class="check-icon" viewBox="0 0 16 16" width="16" height="16"><path d="m3 8.5 3.2 3L13 4.5"/></svg></span><span class="copy-label">Copy</span></button>
+                </div>
+                <pre><code id="paper-gsbog-bibtex-code">@inproceedings{theodoropoulos2026generalized,
+  title     = {Generalized Schr{\&quot;o}dinger Bridge on Graphs},
+  author    = {Panagiotis Theodoropoulos and Juno Nam and Evangelos Theodorou and Jaemoo Choi},
+  booktitle = {Forty-third International Conference on Machine Learning},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=b7BjkrfNjw}
+}</code></pre>
+              </div>
+            </div>
+            <figure class="publication-figure">
+              <img src="assets/figures/gsbog.webp" alt="Figure from the paper: paths on a graph from a source node to a target node, early in training when they miss the target and after training when they reach it." width="720" height="508" loading="lazy" decoding="async">
+            </figure>
           </article>
 
-          <article class="publication">
+          <article class="publication" id="paper-3msbm" aria-labelledby="paper-3msbm-title">
             <p class="publication-venue">NeurIPS 2025</p>
-            <h3><a href="https://arxiv.org/abs/2506.10168" target="_blank" rel="noopener noreferrer">Momentum Multi-Marginal Schrödinger Bridge Matching</a></h3>
-            <p><strong>Panagiotis Theodoropoulos</strong>, Augustinos D. Saravanos, Evangelos A. Theodorou, and Guan-Horng Liu.</p>
+            <div class="publication-body">
+              <h3 id="paper-3msbm-title"><a href="https://arxiv.org/abs/2506.10168" target="_blank" rel="noopener noreferrer">Momentum Multi-Marginal Schrödinger Bridge Matching</a></h3>
+              <p class="publication-authors"><strong>Panagiotis Theodoropoulos</strong>, Augustinos D. Saravanos, Evangelos A. Theodorou, and Guan-Horng Liu.</p>
+              <div class="publication-actions">
+                <button class="action publication-toggle" type="button" aria-expanded="false" aria-controls="paper-3msbm-abstract"><svg class="action-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h6"/></svg><span>Abstract</span><span class="sr-only"> of Momentum Multi-Marginal Schrödinger Bridge Matching</span></button>
+                <a class="action" href="https://arxiv.org/pdf/2506.10168" target="_blank" rel="noopener noreferrer"><svg class="action-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M9 2H4.5A1.5 1.5 0 0 0 3 3.5v9A1.5 1.5 0 0 0 4.5 14h7a1.5 1.5 0 0 0 1.5-1.5V6L9 2Z"/><path d="M9 2v4h4"/></svg><span>PDF</span><span class="sr-only"> for Momentum Multi-Marginal Schrödinger Bridge Matching</span></a>
+                <a class="action" href="https://github.com/panostheo98/3MSBM" target="_blank" rel="noopener noreferrer"><svg class="action-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg><span>Code</span><span class="sr-only"> for Momentum Multi-Marginal Schrödinger Bridge Matching</span></a>
+                <a class="action" href="https://openreview.net/forum?id=C7BIQRM57T" target="_blank" rel="noopener noreferrer"><svg class="action-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg><span>OpenReview</span><span class="sr-only"> for Momentum Multi-Marginal Schrödinger Bridge Matching</span></a>
+                <button class="action publication-toggle" type="button" aria-expanded="false" aria-controls="paper-3msbm-bibtex"><svg class="action-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 2.5c-1.5 0-2 .7-2 2v1.6c0 .9-.5 1.4-1.5 1.9 1 .5 1.5 1 1.5 1.9v1.6c0 1.3.5 2 2 2M10 2.5c1.5 0 2 .7 2 2v1.6c0 .9.5 1.4 1.5 1.9-1 .5-1.5 1-1.5 1.9v1.6c0 1.3-.5 2-2 2"/></svg><span>BibTeX</span><span class="sr-only"> for Momentum Multi-Marginal Schrödinger Bridge Matching</span></button>
+              </div>
+              <div class="publication-panel" id="paper-3msbm-abstract" role="region" aria-label="Abstract of Momentum Multi-Marginal Schrödinger Bridge Matching">
+                <h4 class="panel-title">Abstract</h4>
+                <p>Understanding complex systems by inferring trajectories from sparse sample snapshots is a fundamental challenge in a wide range of domains, e.g., single-cell biology, meteorology, and economics. Despite advancements in Bridge and Flow matching frameworks, current methodologies rely on pairwise interpolation between adjacent snapshots. This hinders their ability to capture long-range temporal dependencies and potentially affects the coherence of the inferred trajectories. To address these issues, we introduce Momentum Multi-Marginal Schrödinger Bridge Matching (3MSBM), a novel matching framework that learns smooth measure-valued splines for stochastic systems that satisfy multiple positional constraints. This is achieved by lifting the dynamics to phase space and generalizing stochastic bridges to be conditioned on several points, forming a multi-marginal conditional stochastic optimal control problem. The underlying dynamics are then learned by minimizing a variational objective, having fixed the path induced by the multi-marginal conditional bridge. As a matching approach, 3MSBM learns transport maps that preserve intermediate marginals throughout training, significantly improving convergence and scalability. Extensive experimentation in a series of real-world applications validates the superior performance of 3MSBM compared to existing methods in capturing complex dynamics with temporal dependencies, opening new avenues for training matching frameworks in multi-marginal settings.</p>
+              </div>
+              <div class="publication-panel publication-bibtex" id="paper-3msbm-bibtex" role="region" aria-label="BibTeX for Momentum Multi-Marginal Schrödinger Bridge Matching">
+                <div class="panel-head">
+                  <h4 class="panel-title">BibTeX</h4>
+                  <button class="copy-button" type="button" data-copy="paper-3msbm-bibtex-code"><span class="copy-icons" aria-hidden="true"><svg class="copy-icon" viewBox="0 0 16 16" width="16" height="16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><svg class="check-icon" viewBox="0 0 16 16" width="16" height="16"><path d="m3 8.5 3.2 3L13 4.5"/></svg></span><span class="copy-label">Copy</span></button>
+                </div>
+                <pre><code id="paper-3msbm-bibtex-code">@inproceedings{theodoropoulos2025momentum,
+  title     = {Momentum Multi-Marginal Schr{\&quot;o}dinger Bridge Matching},
+  author    = {Panagiotis Theodoropoulos and Augustinos D Saravanos and Evangelos Theodorou and Guan-Horng Liu},
+  booktitle = {The Thirty-ninth Annual Conference on Neural Information Processing Systems},
+  year      = {2025},
+  url       = {https://openreview.net/forum?id=C7BIQRM57T}
+}</code></pre>
+              </div>
+            </div>
+            <figure class="publication-figure">
+              <img src="assets/figures/3msbm.webp" alt="Figure from the paper: trajectories through four snapshot distributions, q0 to q3, learned by 3MSBM and by a vanilla Schrödinger bridge." width="720" height="356" loading="lazy" decoding="async">
+            </figure>
           </article>
 
-          <article class="publication">
+          <article class="publication" id="paper-fsbm" aria-labelledby="paper-fsbm-title">
             <p class="publication-venue">ICLR 2025 <button class="oral-badge" type="button" aria-describedby="oral-explanation" title="Selected for an oral presentation at ICLR 2025, a highly selective distinction: 213 oral presentations from 11,603 submissions (about 1.8%).">Oral</button></p>
-            <h3><a href="https://arxiv.org/abs/2410.14055" target="_blank" rel="noopener noreferrer">Feedback Schrödinger Bridge Matching</a></h3>
-            <p><strong>Panagiotis Theodoropoulos</strong>, Nikolaos Komianos, Vincent Pacelli, Guan-Horng Liu, and Evangelos A. Theodorou.</p>
+            <div class="publication-body">
+              <h3 id="paper-fsbm-title"><a href="https://arxiv.org/abs/2410.14055" target="_blank" rel="noopener noreferrer">Feedback Schrödinger Bridge Matching</a></h3>
+              <p class="publication-authors"><strong>Panagiotis Theodoropoulos</strong>, Nikolaos Komianos, Vincent Pacelli, Guan-Horng Liu, and Evangelos A. Theodorou.</p>
+              <div class="publication-actions">
+                <button class="action publication-toggle" type="button" aria-expanded="false" aria-controls="paper-fsbm-abstract"><svg class="action-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h6"/></svg><span>Abstract</span><span class="sr-only"> of Feedback Schrödinger Bridge Matching</span></button>
+                <a class="action" href="https://arxiv.org/pdf/2410.14055" target="_blank" rel="noopener noreferrer"><svg class="action-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M9 2H4.5A1.5 1.5 0 0 0 3 3.5v9A1.5 1.5 0 0 0 4.5 14h7a1.5 1.5 0 0 0 1.5-1.5V6L9 2Z"/><path d="M9 2v4h4"/></svg><span>PDF</span><span class="sr-only"> for Feedback Schrödinger Bridge Matching</span></a>
+                <a class="action" href="https://github.com/panostheo98/FSBM" target="_blank" rel="noopener noreferrer"><svg class="action-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg><span>Code</span><span class="sr-only"> for Feedback Schrödinger Bridge Matching</span></a>
+                <a class="action" href="https://openreview.net/forum?id=k3tbMMW8rH" target="_blank" rel="noopener noreferrer"><svg class="action-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg><span>OpenReview</span><span class="sr-only"> for Feedback Schrödinger Bridge Matching</span></a>
+                <button class="action publication-toggle" type="button" aria-expanded="false" aria-controls="paper-fsbm-bibtex"><svg class="action-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 2.5c-1.5 0-2 .7-2 2v1.6c0 .9-.5 1.4-1.5 1.9 1 .5 1.5 1 1.5 1.9v1.6c0 1.3.5 2 2 2M10 2.5c1.5 0 2 .7 2 2v1.6c0 .9.5 1.4 1.5 1.9-1 .5-1.5 1-1.5 1.9v1.6c0 1.3-.5 2-2 2"/></svg><span>BibTeX</span><span class="sr-only"> for Feedback Schrödinger Bridge Matching</span></button>
+              </div>
+              <div class="publication-panel" id="paper-fsbm-abstract" role="region" aria-label="Abstract of Feedback Schrödinger Bridge Matching">
+                <h4 class="panel-title">Abstract</h4>
+                <p>Recent advancements in diffusion bridges for distribution transport problems have heavily relied on matching frameworks, yet existing methods often face a trade-off between scalability and access to optimal pairings during training. Fully unsupervised methods make minimal assumptions but incur high computational costs, limiting their practicality. On the other hand, imposing full supervision of the matching process with optimal pairings improves scalability, however, it can be infeasible in many applications. To strike a balance between scalability and minimal supervision, we introduce Feedback Schrödinger Bridge Matching (FSBM), a novel semi-supervised matching framework that incorporates a small portion (less than 8% of the entire dataset) of pre-aligned pairs as state feedback to guide the transport map of non coupled samples, thereby significantly improving efficiency. This is achieved by formulating a static Entropic Optimal Transport (EOT) problem with an additional term capturing the semi-supervised guidance. The generalized EOT objective is then recast into a dynamic formulation to leverage the scalability of matching frameworks. Extensive experiments demonstrate that FSBM accelerates training and enhances generalization by leveraging coupled pairs guidance, opening new avenues for training matching frameworks with partially aligned datasets.</p>
+              </div>
+              <div class="publication-panel publication-bibtex" id="paper-fsbm-bibtex" role="region" aria-label="BibTeX for Feedback Schrödinger Bridge Matching">
+                <div class="panel-head">
+                  <h4 class="panel-title">BibTeX</h4>
+                  <button class="copy-button" type="button" data-copy="paper-fsbm-bibtex-code"><span class="copy-icons" aria-hidden="true"><svg class="copy-icon" viewBox="0 0 16 16" width="16" height="16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><svg class="check-icon" viewBox="0 0 16 16" width="16" height="16"><path d="m3 8.5 3.2 3L13 4.5"/></svg></span><span class="copy-label">Copy</span></button>
+                </div>
+                <pre><code id="paper-fsbm-bibtex-code">@inproceedings{theodoropoulos2025feedback,
+  title     = {Feedback Schr{\&quot;o}dinger Bridge Matching},
+  author    = {Panagiotis Theodoropoulos and Nikolaos Komianos and Vincent Pacelli and Guan-Horng Liu and Evangelos Theodorou},
+  booktitle = {The Thirteenth International Conference on Learning Representations},
+  year      = {2025},
+  url       = {https://openreview.net/forum?id=k3tbMMW8rH}
+}</code></pre>
+              </div>
+            </div>
+            <figure class="publication-figure">
+              <img src="assets/figures/fsbm.webp" alt="Figure from the paper: crowd navigation through an S-shaped tunnel and a V-shaped neck, with GSBM and FSBM samples moving from their initial conditions to the target distribution." width="720" height="442" loading="lazy" decoding="async">
+            </figure>
           </article>
 
-          <article class="publication">
+          <article class="publication" id="paper-gtsono" aria-labelledby="paper-gtsono-title">
             <p class="publication-venue">ICLR 2024</p>
-            <h3><a href="https://openreview.net/forum?id=zbOSJ3CATY" target="_blank" rel="noopener noreferrer">A Robust Differential Neural ODE Optimizer</a></h3>
-            <p><strong>Panagiotis Theodoropoulos</strong>, Guan-Horng Liu, Tianrong Chen, Augustinos D. Saravanos, and Evangelos A. Theodorou.</p>
+            <div class="publication-body">
+              <h3 id="paper-gtsono-title"><a href="https://openreview.net/forum?id=zbOSJ3CATY" target="_blank" rel="noopener noreferrer">A Robust Differential Neural ODE Optimizer</a></h3>
+              <p class="publication-authors"><strong>Panagiotis Theodoropoulos</strong>, Guan-Horng Liu, Tianrong Chen, Augustinos D. Saravanos, and Evangelos A. Theodorou.</p>
+              <div class="publication-actions">
+                <button class="action publication-toggle" type="button" aria-expanded="false" aria-controls="paper-gtsono-abstract"><svg class="action-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h6"/></svg><span>Abstract</span><span class="sr-only"> of A Robust Differential Neural ODE Optimizer</span></button>
+                <a class="action" href="https://openreview.net/pdf?id=zbOSJ3CATY" target="_blank" rel="noopener noreferrer"><svg class="action-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M9 2H4.5A1.5 1.5 0 0 0 3 3.5v9A1.5 1.5 0 0 0 4.5 14h7a1.5 1.5 0 0 0 1.5-1.5V6L9 2Z"/><path d="M9 2v4h4"/></svg><span>PDF</span><span class="sr-only"> for A Robust Differential Neural ODE Optimizer</span></a>
+                <button class="action publication-toggle" type="button" aria-expanded="false" aria-controls="paper-gtsono-bibtex"><svg class="action-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 2.5c-1.5 0-2 .7-2 2v1.6c0 .9-.5 1.4-1.5 1.9 1 .5 1.5 1 1.5 1.9v1.6c0 1.3.5 2 2 2M10 2.5c1.5 0 2 .7 2 2v1.6c0 .9.5 1.4 1.5 1.9-1 .5-1.5 1-1.5 1.9v1.6c0 1.3-.5 2-2 2"/></svg><span>BibTeX</span><span class="sr-only"> for A Robust Differential Neural ODE Optimizer</span></button>
+              </div>
+              <div class="publication-panel" id="paper-gtsono-abstract" role="region" aria-label="Abstract of A Robust Differential Neural ODE Optimizer">
+                <h4 class="panel-title">Abstract</h4>
+                <p>Neural networks and neural ODEs tend to be vulnerable to adversarial attacks, rendering robust optimizers critical to curb the success of such attacks. In this regard, the key insight of this work is to interpret Neural ODE optimization as a min-max optimal control problem. More particularly, we present Game Theoretic Second-Order Neural Optimizer (GTSONO), a robust game theoretic optimizer based on the principles of min-max Differential Dynamic Programming. The proposed method exhibits significant computational benefits due to efficient matrix decompositions and provides convergence guarantees to local saddle points. Empirically, the robustness of the proposed optimizer is demonstrated through greater robust accuracy compared to benchmark optimizers when trained on clean images. Additionally, its ability to provide a performance increase when adapted to an already existing adversarial defense technique is also illustrated. Finally, the superiority of the proposed update law over its gradient based counterpart highlights the potential benefits of incorporating robust optimal control paradigms into adversarial training methods.</p>
+              </div>
+              <div class="publication-panel publication-bibtex" id="paper-gtsono-bibtex" role="region" aria-label="BibTeX for A Robust Differential Neural ODE Optimizer">
+                <div class="panel-head">
+                  <h4 class="panel-title">BibTeX</h4>
+                  <button class="copy-button" type="button" data-copy="paper-gtsono-bibtex-code"><span class="copy-icons" aria-hidden="true"><svg class="copy-icon" viewBox="0 0 16 16" width="16" height="16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><svg class="check-icon" viewBox="0 0 16 16" width="16" height="16"><path d="m3 8.5 3.2 3L13 4.5"/></svg></span><span class="copy-label">Copy</span></button>
+                </div>
+                <pre><code id="paper-gtsono-bibtex-code">@inproceedings{theodoropoulos2024a,
+  title     = {A Robust Differential Neural {ODE} Optimizer},
+  author    = {Panagiotis Theodoropoulos and Guan-Horng Liu and Tianrong Chen and Augustinos D Saravanos and Evangelos Theodorou},
+  booktitle = {The Twelfth International Conference on Learning Representations},
+  year      = {2024},
+  url       = {https://openreview.net/forum?id=zbOSJ3CATY}
+}</code></pre>
+              </div>
+            </div>
+            <figure class="publication-figure">
+              <img src="assets/figures/gtsono.webp" alt="Figure from the paper’s ICLR poster: accuracy on CIFAR-10 and SVHN under PGD attacks of growing strength for the DDP and GDA versions of GTSONO." width="720" height="276" loading="lazy" decoding="async">
+            </figure>
           </article>
         </div>
-
+        <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
       </div>
     </section>
 
@@ -380,9 +577,52 @@
       </div>
     </section>
 
+    <section id="research" class="section research-section" aria-labelledby="research-title">
+      <div class="container">
+        <div class="research-grid">
+          <div class="section-header">
+            <h2 id="research-title" class="section-title">Selected Research</h2>
+          </div>
+          <div class="research-intro">
+            <p class="research-copy">
+              My research spans four main areas that contribute to a principled understanding of deep learning systems and their optimization dynamics. You can find a list of my papers in the <a href="#publications">Selected Publications</a> section. Here are some of my main research directions:
+            </p>
+          </div>
+        </div>
+
+        <ol role="list" class="research-list">
+          <li>
+            <a class="direction" href="#paper-gtsono">
+              <h3>Game-Theoretical Robust Optimization for Deep Learning</h3>
+              <span class="direction-paper">ICLR 2024 · A Robust Differential Neural ODE Optimizer</span>
+            </a>
+          </li>
+          <li>
+            <a class="direction" href="#paper-fsbm">
+              <h3>Diffusion Models for Generative Modeling</h3>
+              <span class="direction-paper">ICLR 2025 Oral · Feedback Schrödinger Bridge Matching</span>
+            </a>
+          </li>
+          <li>
+            <a class="direction" href="#paper-3msbm">
+              <h3>Multi-Marginal Diffusion Models for Time-Series Imputation and Biological Sequencing</h3>
+              <span class="direction-paper">NeurIPS 2025 · Momentum Multi-Marginal Schrödinger Bridge Matching</span>
+            </a>
+          </li>
+          <li>
+            <a class="direction" href="#paper-gsbog">
+              <h3>Stochastic Optimal Control on General Graph Topologies</h3>
+              <span class="direction-paper">ICML 2026 · Generalized Schrödinger Bridge on Graphs</span>
+            </a>
+          </li>
+        </ol>
+
+      </div>
+    </section>
+
     <section id="service" class="section professional-section" aria-labelledby="service-title">
       <div class="container professional-grid">
-        <section aria-labelledby="service-title">
+        <div class="service-block">
           <div class="section-header">
             <h2 id="service-title" class="section-title">Service</h2>
             <p class="section-intro">Peer review service for machine learning conferences, workshops, and journals.</p>
@@ -396,7 +636,7 @@
             <li>Reviewer, Workshop on Combining Theory and Benchmarks: Towards A Virtuous Cycle to Understand and Guarantee Foundation Model Performance (CTB@ICML 2026).</li>
             <li>Reviewer, Engineering Applications of Artificial Intelligence.</li>
           </ul>
-        </section>
+        </div>
 
         <div>
           <section id="talks" class="subsection" aria-labelledby="talks-title">
@@ -429,7 +669,14 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p class="footer-contact"><span class="footer-name">Panagiotis Theodoropoulos</span> <span class="footer-separator">·</span> <a href="mailto:ptheodor3@gatech.edu">ptheodor3@gatech.edu</a></p>
-      <p class="footer-updated">Last updated <time datetime="2026-12-02">Dec 2, 2026</time></p>
+      <div class="footer-meta">
+        <nav class="footer-links" aria-label="About this site">
+          <a href="about/">About</a>
+          <a href="contact/">Contact</a>
+          <a href="privacy/">Privacy</a>
+        </nav>
+        <p class="footer-updated">Last updated <time datetime="2026-12-02">Dec 2, 2026</time></p>
+      </div>
     </div>
   </footer>
 

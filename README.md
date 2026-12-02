@@ -1,48 +1,72 @@
 # Panagiotis Theodoropoulos
 
-An academic portfolio built with HTML, CSS and a small amount of JavaScript. There are no production dependencies or third-party requests. It can be served directly by GitHub Pages.
+Academic site served by GitHub Pages. Plain HTML, CSS and a little JavaScript, with no production
+dependencies or third-party requests.
 
 ## Preview and build
 
 ```sh
-npm run dev
-# Open http://127.0.0.1:4173
-
-npm run build
-# Static output: dist/client
-# Existing asset worker: dist/server/index.js
+npm run dev      # http://127.0.0.1:4173
+npm run build    # copies the site to dist/client
 ```
 
-Node.js and Python 3 are needed for these commands. The build itself only uses a POSIX shell. All content lives in `index.html`; styles live in `assets/site.css`. The menu initializes inline before the main content renders to prevent layout shift. `assets/site.js` updates the current navigation section.
+Content lives in `index.html` and styles in `assets/site.css`. `assets/site.js` handles the current
+section, the Oral explanation, the Abstract and BibTeX panels and copying.
 
-The CV is served as `Panagiotis_Theodoropoulos_CV.pdf`. The portrait JPEG and social preview image remain at their original URLs. Responsive WebP copies reduce portrait transfer size. Fonts and their OFL licenses are included in `assets/fonts`.
+## Updating a paper
+
+Each entry in Selected Publications has its venue, title, authors, a figure, Abstract, PDF, Code
+(when public), OpenReview and BibTeX. Abstracts come from arXiv or OpenReview, and BibTeX entries
+from the conference record on OpenReview. Figures are 720 px WebP files in `assets/figures/`, taken
+from each paper (the ICLR 2024 one from its ICLR poster). Without JavaScript, abstracts and BibTeX
+show expanded.
+
+When you add or change a paper, update three places; the tests compare them with the page:
+its `ScholarlyArticle` in the JSON-LD, its section in `index.md`, and its line in `llms.txt`.
+
+## Design
+
+A plain academic page, built for a reader from a research lab who has a minute.
+
+- The introduction follows the original site: name and role, the bio and research statement, two
+  actions (View my CV, Email), the profiles as icons (Google Scholar, GitHub, LinkedIn, X), the
+  portrait on the right and the current focus topics along the bottom. The tops of the name's
+  capitals line up with the photo; on a phone the name sits centered beside a smaller photo and
+  the actions come right after it, above the fold. A test checks the alignment at six widths.
+- Selected Publications comes next, each paper with a figure, its venue in bold, title, authors
+  and actions. Then News, Selected Research, and service, talks and teaching.
+- Most visitors arrive on a phone, so every link and paper action there is at least 44 by 44 px;
+  a test checks it.
+
+One column, about 58 rem wide, on a warm charcoal canvas (`#100f0e`) with softened white text.
+Newsreader sets the name, titles and headings, and Public Sans the text. Color is kept for links.
+The focus ring and motion follow the Carbon dark preset of [dtheo/ui](https://ui.dtheo.dev).
+References on Mobbin: [Harvest](https://mobbin.com/sites/sections/64abfaf4-7537-4437-a49b-3c7d3268602a)
+for one action beside icon links,
+[Waabi](https://mobbin.com/sites/sections/9aaa2fb5-80ec-483f-98b3-e3dcf5217ffb) and
+[Anthropic](https://mobbin.com/sites/sections/d5bb06da-6fc9-42c0-a989-28c0b7321375) for the
+publication rows; and researcher sites such as [Jon Barron's](https://jonbarron.info/).
+
+## For agents and search
+
+- `llms.txt` describes the site and says when an agent should use it.
+- `index.md` is the home page as Markdown, linked from the page head.
+- `about/`, `contact/` and `privacy/` are short pages listed in the sitemap and the footer.
+- `404.html` points to the home page, the papers, the contact page and the sitemap.
+- `.nojekyll` makes GitHub Pages serve the files as they are, so `index.md` is not rendered over
+  `index.html`.
+- The JSON-LD nests the Person in the ProfilePage and adds the update date and a contact point.
+
+GitHub Pages serves files as they are and cannot set headers, so two things need a different host
+or a proxy in front (for example Cloudflare): a Markdown answer to `Accept: text/markdown` on the
+home page, with `Vary: Accept`, and a Markdown body for 404s.
 
 ## Content preservation
 
-The regression baseline is the root `index.html` and original assets at upstream commit `9041d5a`. The regression fixture records all 65 text blocks, 35 links, metadata, structured data, and SHA-256 hashes of the original CV and images. Tests check the rendered page against that fixture, including link labels, destinations and multiplicity. Explicit exceptions cover the CV filename and preprint updates, the PreSTO news item, the refreshed footer date, and removal of the Service, Talks, Teaching and CV header shortcuts. Those sections and the hero CV link remain available.
-
-The pre-existing `dist/client` was stale: it lacked the September news item, contained an older version of the CV, and retained a sentence already removed from the root source. The build now synchronizes the distribution with the current source. Both copies of the CV include PreSTO directly below Explore Broadly, Reason Sharply in Preprints. The biography, publications, authors, service entries, talks, teaching details and external destinations remain intact.
-
-## Search discovery
-
-The page supplies its content and JSON-LD directly in HTML, so crawlers do not need JavaScript. The structured data connects a `ProfilePage` to the existing `Person`, the four selected `ScholarlyArticle` entries and the CV. It preserves the original researcher metadata and uses the publication titles, author order and venues shown on the page. When updating publications, edit both the visible entry and its JSON-LD record in `index.html`; the tests compare them.
-
-`robots.txt` allows crawlers and advertises `sitemap.xml`. The sitemap lists the production homepage and renamed CV, with no preview URLs or invented modification dates. The build copies both files to `dist/client`. Social preview metadata includes the original image's dimensions and alternative text.
-
-These changes follow [Google's guidance for AI search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) and [profile pages](https://developers.google.com/search/docs/appearance/structured-data/profile-page). The crawler policy also permits [OpenAI's search crawler](https://developers.openai.com/api/docs/bots). Indexing, rich results and AI citations are not guaranteed.
-
-After merging and deploying, the site owner should [submit the sitemap in Google Search Console](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap#addsitemap) at `https://panostheo98.github.io/sitemap.xml` and inspect the homepage's indexing status. This requires access to the verified production property. No production indexing submission has been made from this branch.
-
-## Design research
-
-Eight Mobbin MCP searches returned 27 references, all inspected before implementation. The complete search record and design decisions are in [design-references.json](review/design-references.json).
-
-- [Cartesia's research archive](https://mobbin.com/sites/sections/b8608ed1-0d62-4162-92ba-539871655c72) informed the separate venue, title and author hierarchy.
-- [Kalstore's portrait composition](https://mobbin.com/sites/sections/5e1e6047-eef1-417c-b42b-c7ab44205e35) informed the balance between portrait and biography.
-- [Read.cv's profile](https://mobbin.com/screens/072d6e31-1bf0-4c5f-b32c-0b9b33845567) informed the compact professional record.
-- [IntegratedBio's publications](https://mobbin.com/sites/sections/593eb726-d6e4-4872-a1d5-51fb4d4a9893) informed the unboxed article links.
-
-Newsreader section headings and Public Sans text sit on a neutral charcoal palette based on `#171717`, with faint tonal gradients inspired by the [production site](https://panostheo98.github.io/). Off-white body text and brighter secondary text provide strong contrast. Inline links use soft blue and medium-bold weight, with underlines appearing on hover or keyboard focus. The dark appearance is consistent across system color preferences. Research directions and publications use text and direct links to the papers. Publications precede news, and all four papers remain immediately visible without filters or collapsed content.
+`tests/fixtures/original-content.json` records every text block, link, metadata tag and asset hash
+of the original site. The tests check the page against it and list each intended change: the
+renamed CV, the removed header shortcuts, research directions that now lead to their paper, and
+the new paper, venue and GitHub links.
 
 ## Verification
 
@@ -52,31 +76,9 @@ npx playwright install chromium webkit
 npm test
 ```
 
-The 39 Playwright checks cover desktop Chromium, mobile Chromium and iPhone WebKit emulation. They verify content preservation, metadata, original asset hashes, resource loading, anchor destinations, current navigation state, keyboard focus, menu dismissal, and the CV download. Discovery checks compare structured data with visible publications, verify social image dimensions, and follow the sitemap to working resources with JavaScript disabled. Axe checks run with both light and dark system preferences, including the expanded mobile menu.
-
-Focus-grid checks verify column alignment when terms wrap. The Oral badge explains the presentation format and its selectivity on hover, keyboard focus or tap; Escape and outside taps dismiss it. Interaction checks cover Chromium and WebKit. Reflow checks cover widths from 320 to 1920 pixels and doubled text size. The site also works with JavaScript disabled and web fonts blocked. Motion respects the system preference. Desktop, tablet, mobile and mobile navigation were visually inspected with the dark palette; the browser's accessibility tree exposes the menu name and expanded state.
-
-Local Lighthouse 13.5.0 audits on 14 October 2026, before the search metadata and discovery files were added:
-
-| Audit | Mobile | Desktop |
-| --- | ---: | ---: |
-| Performance | 100 | 100 |
-| Accessibility | 100 | 100 |
-| Best practices | 100 | 100 |
-| SEO | 100 | 100 |
-| Largest contentful paint | 1.8 s | 0.4 s |
-| Cumulative layout shift | 0 | 0 |
-
-These are local lab measurements, not production field results. No actionable accessibility findings remain in the inspected coverage. Physical-device testing and a spoken VoiceOver/NVDA session were not performed. External destinations are preserved exactly; third-party site availability is outside this change.
-
-Screenshots: [desktop](review/desktop.png), [mobile](review/mobile.png), [tablet](review/tablet.png), [dark system preference](review/dark.png), [mobile menu](review/mobile-menu.png), [oral explanation](review/oral-tooltip.png). Machine-readable results are in [verification.json](review/verification.json).
-
-The Oral explanation uses the [official ICLR 2025 fact sheet](https://media.iclr.cc/Conferences/ICLR2025/ICLR2025_Fact_Sheet.pdf): 213 oral presentations from 11,603 submissions, approximately 1.8%.
-
-Profile links use aligned text rows with external-link cues and an envelope for email. Desktop uses two columns below the portrait; mobile places four rows beside it and the CV below. Chromium and WebKit checks at 12 widths from 320 to 1920 pixels verify targets of at least 44 × 44 pixels without overlaps, including doubled text. All four links retain visible keyboard focus in DOM order. The grouped text links in [Mother Design on Mobbin](https://mobbin.com/sites/sections/ecbaa0a2-e865-4b45-a5ea-0f67b4cb9794) informed this arrangement.
-
-The footer update date was changed to December 2, 2026 with the PreSTO news item. The preservation checks explicitly allow this date change while retaining the original content fixture.
-
-Selected Research presents the four original directions as medium-weight Public Sans headings in two columns, stacking on mobile. Titles scale from 18 to 24px at the default browser size, with no underlines and small inline external-link arrows. This section uses neutral off-white links and arrows that shift from `#f5f5f5` to a distinct soft gray-white (`#c7c7c7`) on hover, with no shimmer or glow. Keyboard focus remains visible; forced-color mode uses system link colors. Open spacing replaces divider rows. The research layouts in [Overmind on Mobbin](https://mobbin.com/sites/sections/1b665755-3726-48ea-9f9c-32e8c2c7914b) informed the grouping. Chromium and WebKit checks cover reflow, enlarged text and accessible links.
-
-Readability adjustments reduce the hero name by roughly 12–14% and use 17px body text, 16px secondary text, 15px interface text and 14px small labels at the default browser size, expressed in rem. Calculated minimum contrast across the dark surfaces and a conservative bound for the brightest gradient colors is 15.10:1 for primary text, 11.10:1 for secondary text and 8.30:1 for blue inline links. Hover/focus feedback and reduced-motion behavior were checked in Chromium and WebKit.
+63 Playwright checks run in desktop Chromium, Pixel 7 Chromium and iPhone 13 WebKit; one is
+skipped in WebKit, which cannot grant clipboard access in tests. They cover
+content and link preservation, structured data, the crawler files, keyboard and menu behavior, axe
+(WCAG 2.2 AA), reflow from 320 to 1920 px and at 200% text, the page without JavaScript, motion or
+web fonts, the Oral explanation, the paper panels, figures and BibTeX copy, `llms.txt`, `index.md`, the About, Contact, Privacy and 404 pages. Screenshots and
+results are in [review/](review/).
