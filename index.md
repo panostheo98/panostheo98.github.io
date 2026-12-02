@@ -103,14 +103,6 @@ Neural networks and neural ODEs tend to be vulnerable to adversarial attacks, re
 - Feb 2025: [Feedback Schrödinger Bridge Matching](https://arxiv.org/abs/2410.14055) was accepted as an oral presentation at ICLR 2025.
 - Jan 2024: [A Robust Differential Neural ODE Optimizer](https://openreview.net/forum?id=zbOSJ3CATY) was accepted at ICLR 2024.
 
-## Selected Research
-
-My research spans four main areas that contribute to a principled understanding of deep learning systems and their optimization dynamics:
-
-1. Game-Theoretical Robust Optimization for Deep Learning: ICLR 2024, A Robust Differential Neural ODE Optimizer
-2. Diffusion Models for Generative Modeling: ICLR 2025 Oral, Feedback Schrödinger Bridge Matching
-3. Multi-Marginal Diffusion Models for Time-Series Imputation and Biological Sequencing: NeurIPS 2025, Momentum Multi-Marginal Schrödinger Bridge Matching
-4. Stochastic Optimal Control on General Graph Topologies: ICML 2026, Generalized Schrödinger Bridge on Graphs
 ## Service
 
 Peer review service for machine learning conferences, workshops, and journals.
