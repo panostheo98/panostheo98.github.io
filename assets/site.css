@@ -98,7 +98,7 @@ strong { font-weight: 600; }
 .skip-link:focus { transform: none; }
 
 /* Links in running text: blue with a faint underline that firms up on hover. */
-:is(.biography, .research-copy, .section-intro, .news-list, .bullet-list, .teaching-card, .footer-contact, .prose) a {
+:is(.biography, .section-intro, .news-list, .bullet-list, .teaching-card, .footer-contact, .prose) a {
   color: var(--link);
   text-decoration: underline;
   text-decoration-color: rgb(133 188 245 / 0.35);
@@ -130,15 +130,20 @@ strong { font-weight: 600; }
 /* Introduction */
 .hero { padding-block: 3.5rem 1.5rem; }
 .hero-grid {
+  --portrait-width: 15rem;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 15rem;
-  grid-template-areas: "heading media" "body media" "focus focus";
+  grid-template-columns: minmax(0, 1fr) var(--portrait-width);
+  grid-template-areas: "heading media" "bio media" "focus focus";
+  /* The bio row takes any slack, so the name keeps its place beside the top of the photo. */
+  grid-template-rows: auto 1fr auto;
   align-items: start;
   gap: 0 3.5rem;
 }
 .hero-heading { grid-area: heading; }
 .hero-media { grid-area: media; }
-.hero-body { grid-area: body; }
+/* The bio and the links are placed on the grid separately: the bio under the name, the links
+   under the portrait. */
+.hero-body { display: contents; }
 .profile-frame {
   position: relative;
   width: 100%;
@@ -156,12 +161,20 @@ h1 { font-family: var(--serif); font-size: 2.75rem; line-height: 1.1; letter-spa
   .hero h1 { margin-top: 0; text-box: trim-start cap alphabetic; }
 }
 .hero-meta { margin-top: 0.4rem; color: var(--muted-foreground); }
-.biography { max-width: 36rem; margin-top: 1.25rem; }
+.biography { grid-area: bio; max-width: 36rem; margin-top: 1.25rem; }
 .hero .research-statement { margin-top: 0.75rem; }
 .hero-support { margin-top: 0.75rem; color: var(--muted-foreground); }
-/* Two actions, then the profiles as icons: the split real profile pages use. */
-.hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.5rem; }
-.hero-actions { display: flex; gap: 0.5rem; }
+/* Two actions, then the profiles as icons, under the portrait and as wide as it. They share the
+   portrait's column; the portrait is 4:5, so its height is 1.25 times its width. */
+.hero-links {
+  display: flex;
+  flex-direction: column;
+  grid-area: media;
+  gap: 0.5rem;
+  margin-top: calc(var(--portrait-width) * 1.25 + 1rem);
+}
+.hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.hero-actions .button { padding-inline: 0.5rem; }
 .hero-cv { display: contents; }
 .button {
   display: inline-flex;
@@ -177,7 +190,7 @@ h1 { font-family: var(--serif); font-size: 2.75rem; line-height: 1.1; letter-spa
   text-decoration: none;
 }
 .button-primary { border-color: var(--foreground); color: var(--background); background: var(--foreground); }
-.hero-social { display: flex; gap: 0.25rem; }
+.hero-social { display: flex; justify-content: space-between; }
 .icon-link {
   display: inline-flex;
   align-items: center;
@@ -304,7 +317,7 @@ h1 { font-family: var(--serif); font-size: 2.75rem; line-height: 1.1; letter-spa
   overflow-wrap: break-word;
 }
 .publication-bibtex code { font: inherit; }
-/* After a jump from a research direction, mark the paper that was reached. */
+/* After a jump to a paper, such as from the About page, mark the paper that was reached. */
 .publication:target h3 a { text-decoration-color: currentColor; }
 
 /* News */
@@ -312,13 +325,6 @@ h1 { font-family: var(--serif); font-size: 2.75rem; line-height: 1.1; letter-spa
 .news-list li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1.25rem; padding-block: 0.45rem; }
 .news-list time { color: var(--subtle-foreground); font-size: 0.9375rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-/* Research */
-.research-copy { max-width: 37rem; }
-.research-list { margin-top: 1.5rem; padding: 0; border-top: 1px solid var(--border); list-style: none; }
-.research-list li { border-bottom: 1px solid var(--border); }
-.direction { display: block; padding-block: 0.9rem; text-decoration: none; }
-.direction h3 { font-family: var(--sans); font-size: 1.0625rem; font-weight: 600; line-height: 1.4; text-underline-offset: 0.2em; }
-.direction-paper { display: block; margin-top: 0.2rem; color: var(--muted-foreground); font-size: 0.9375rem; line-height: 1.5; }
 /* Current focus closes the introduction, as on the original site. */
 .focus-block {
   display: grid;
@@ -377,12 +383,11 @@ h1 { font-family: var(--serif); font-size: 2.75rem; line-height: 1.1; letter-spa
 .button:active, .icon-link:active, .action:active, .copy-button:active, .menu-toggle:active, .oral-badge:active { scale: 0.97; }
 
 @media (hover: hover) and (pointer: fine) {
-  :is(.biography, .research-copy, .section-intro, .news-list, .bullet-list, .teaching-card, .footer-contact, .prose) a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
+  :is(.biography, .section-intro, .news-list, .bullet-list, .teaching-card, .footer-contact, .prose) a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
   .nav-list a:hover, .footer-links a:hover, .action:hover, .copy-button:hover, .icon-link:hover { color: var(--foreground); }
   .icon-link:hover, .button:not(.button-primary):hover { background: var(--card); }
   .button-primary:hover { background: color-mix(in srgb, var(--foreground) 85%, var(--background)); }
   .action:hover, .publication h3 a:hover { text-decoration-color: currentColor; }
-  .direction:hover h3 { text-decoration: underline; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -433,18 +438,16 @@ h1 { font-family: var(--serif); font-size: 2.75rem; line-height: 1.1; letter-spa
   .hero { padding-block: 2.25rem 1.5rem; }
   /* The name and role sit beside the photo, centered on it at any width; the bio, links and
      focus run full width below. */
-  .hero-grid { grid-template-columns: minmax(0, 1fr) 5.5rem; grid-template-areas: "heading media" "links links" "bio bio" "focus focus"; gap: 0 1.1rem; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr) 5.5rem; grid-template-areas: "heading media" "links links" "bio bio" "focus focus"; grid-template-rows: none; gap: 0 1.1rem; }
   .hero-heading, .hero-media { align-self: center; }
   .hero h1 { margin-top: 0; text-box: none; font-size: min(1.875rem, 7.4vw); }
   .hero-meta { font-size: 0.9375rem; }
   /* On a phone the actions come straight after the name and photo, so they stay above the fold;
      the bio follows them. */
-  .hero-body { display: contents; }
-  .hero-links { grid-area: links; margin-top: 1.5rem; }
-  .hero-body .biography { grid-area: bio; margin-top: 2rem; }
+  .hero-links { grid-area: links; gap: 1.5rem; margin-top: 1.5rem; }
+  .hero-body .biography { margin-top: 2rem; }
   /* Links and paper actions become full-size touch targets on a phone. */
-  .hero-links { flex-direction: column; align-items: stretch; gap: 1.5rem; }
-  .hero-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .hero-actions .button { padding-inline: 1.1rem; }
   .hero-social { justify-content: center; gap: 1.5rem; }
   .focus-block { grid-template-columns: minmax(0, 1fr); margin-top: 2rem; }
   .publication-actions .action,
@@ -464,8 +467,6 @@ h1 { font-family: var(--serif); font-size: 2.75rem; line-height: 1.1; letter-spa
   .action[aria-expanded="true"] { border-color: var(--foreground); background: var(--card); }
   .copy-button { font-size: 0.875rem; }
   .publication-authors, .news-list li > div { font-size: 1rem; }
-  .research-copy, .direction h3 { font-size: 1.0625rem; }
-  .direction-paper { font-size: 1rem; }
   .focus-list { grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 1rem; }
   .icon-link svg { width: 20px; height: 20px; }
   .publication { grid-template-columns: 5.5rem minmax(0, 1fr); grid-template-areas: none; gap: 0.2rem 1rem; }
@@ -502,6 +503,6 @@ h1 { font-family: var(--serif); font-size: 2.75rem; line-height: 1.1; letter-spa
   .js .publication-panel:not(.is-open) { display: none; }
   .container { width: 100%; }
   .section, .hero { padding-block: 1rem; }
-  .publication, .news-list li, .direction, .subsection { break-inside: avoid; }
+  .publication, .news-list li, .subsection { break-inside: avoid; }
   .publication-bibtex pre, .publication-panel p { color: #000; }
 }

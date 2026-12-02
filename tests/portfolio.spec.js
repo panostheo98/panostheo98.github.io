@@ -18,13 +18,18 @@ const prestoNewsLink = {
 const currentFilename = file => file === 'MyCV.pdf' ? cvFilename : file;
 // These four header shortcuts were explicitly removed at the owner's request.
 const removedHeaderLinks = new Set(['#service|Service', '#talks|Talks', '#teaching|Teaching', 'MyCV.pdf|CV']);
-// The research directions now lead to their paper on this page, where its PDF, code and BibTeX are.
-const directionPapers = {
-  'Game-Theoretical Robust Optimization for Deep Learning': ['gtsono', 'ICLR 2024 · A Robust Differential Neural ODE Optimizer'],
-  'Diffusion Models for Generative Modeling': ['fsbm', 'ICLR 2025 Oral · Feedback Schrödinger Bridge Matching'],
-  'Multi-Marginal Diffusion Models for Time-Series Imputation and Biological Sequencing': ['3msbm', 'NeurIPS 2025 · Momentum Multi-Marginal Schrödinger Bridge Matching'],
-  'Stochastic Optimal Control on General Graph Topologies': ['gsbog', 'ICML 2026 · Generalized Schrödinger Bridge on Graphs'],
-};
+// Selected Research was removed at the owner's request: its heading, its introduction with the
+// link to Selected Publications, the four research directions and the header link to it. The
+// directions remain on the About page; the Current focus topics stay in the introduction.
+const removedResearchBlocks = block => block === 'Selected Research' || block.startsWith('My research spans four main areas') ||
+  removedResearchLinks.has(block);
+const removedResearchLinks = new Set([
+  'Game-Theoretical Robust Optimization for Deep Learning',
+  'Diffusion Models for Generative Modeling',
+  'Multi-Marginal Diffusion Models for Time-Series Imputation and Biological Sequencing',
+  'Stochastic Optimal Control on General Graph Topologies',
+]);
+const removedSectionLinks = new Set(['#research|Research', '#publications|Selected Publications']);
 const papers = {
   gsbog: 'Generalized Schrödinger Bridge on Graphs',
   '3msbm': 'Momentum Multi-Marginal Schrödinger Bridge Matching',
@@ -48,12 +53,9 @@ const addedLinks = [
   { href: 'privacy/', text: 'Privacy', label: null },
 ];
 const expectedLinks = original.links
-  .filter(link => !removedHeaderLinks.has(`${link.href}|${link.text}`))
-  .map(link => {
-    if (!(link.text in directionPapers)) return { ...link, href: currentFilename(link.href) };
-    const [id, paper] = directionPapers[link.text];
-    return { href: `#paper-${id}`, text: `${link.text} ${paper}`, label: null };
-  })
+  .filter(link => !removedHeaderLinks.has(`${link.href}|${link.text}`) &&
+    !removedSectionLinks.has(`${link.href}|${link.text}`) && !removedResearchLinks.has(link.text))
+  .map(link => ({ ...link, href: currentFilename(link.href) }))
   .concat(prestoNewsLink, addedLinks);
 const normalize = text => text.replace(/\s+/g, ' ').trim();
 
@@ -66,7 +68,7 @@ test('preserves the portfolio and serves the updated CV and news', async ({ page
   await page.goto('/');
   await openMenuIfNeeded(page);
   const text = normalize(await page.locator('body').innerText());
-  for (const block of original.textBlocks) {
+  for (const block of original.textBlocks.filter(block => !removedResearchBlocks(block))) {
     const expected = block === 'Last updated Aug 11, 2026' ? 'Last updated Dec 2, 2026' : block;
     expect(text, block).toContain(expected);
   }
@@ -129,9 +131,10 @@ test('all page resources load locally with no browser errors', async ({ page }) 
 test('section links reach visible headings and expose the current location', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  // The page order is hero, publications, news, research; the navigation follows it.
-  await expect(page.locator('.primary-nav a')).toHaveText(['About', 'Publications', 'News', 'Research']);
-  for (const id of ['publications', 'news', 'research', 'about']) {
+  // The page order is hero, publications, news; the navigation follows it.
+  await expect(page.locator('.primary-nav a')).toHaveText(['About', 'Publications', 'News']);
+  await expect(page.locator('#research')).toHaveCount(0);
+  for (const id of ['publications', 'news', 'about']) {
     await openMenuIfNeeded(page);
     const link = page.locator(`.primary-nav a[href="#${id}"]`);
     await link.click();
